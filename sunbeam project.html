@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sunbeam hackathon project</title>
+	<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+	 <style>
+	 
+	    h1 {  text-align: center;
+    font-family:'Bubblegum Sans', cursive;}
+        body {
+            background-image:url("file:///C:/Users/Shahab%20Computer%20KTA/Downloads/bg%20(2).png");
+        }
+		form { font-size:40px;}
+		button { font-size:15px;}
+		
+    </style>
+</head>
+<body>
+    <h1 > Have your purr-fect day visual...  </h1>
+	<form id="catForm">
+	    <label> 🐱 What is the most important ingredient of your purr-fect day??? </label> <br>
+		<input type="radio" name="cat" id="Food" value="Food"> 
+		   <label for="Food" > Food </label> <br>
+		   <input type="radio" name="cat" id="chilling" value="Chilling" > 
+		   <label for="chilling" > Chilling </label> <br>
+		   <input type="radio" name="cat" id="Going Out" value="Going Out"> 
+		   <label > Going Out </label> <br>
+		   <button type="submit">Submit</button>
+    </form>
+	<div id="output">   
+	</div>
+	<script>
+	const optionsData = {
+	Food: {
+	text: "Food is the best feline",
+	image : "file:///C:/Users/Shahab%20Computer%20KTA/Downloads/sunbeam.png"
+	},
+	Chilling: {
+	text: "A meow-ment for you",
+	image: "file:///C:/Users/Shahab%20Computer%20KTA/Downloads/sunbeam%20(1).png"
+	},
+	"Going Out": {
+	text:"Fur-tunate to have other wisker friends",
+	image: "file:///C:/Users/Shahab%20Computer%20KTA/Downloads/sunbeam%20(2).png"
+	},
+	};
+	
+	const form = document.getElementById("catForm");
+	const resultDiv = document.getElementById("output");
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            const selectedOption =
+                document.querySelector('input[name="cat"]:checked');
+            if (selectedOption) {
+                const choice = selectedOption.value;
+                const data = optionsData[choice];
+                resultDiv.innerHTML = `
+                    <h2>${data.text}</h2>
+                    <img
+                        src="${data.image}"
+                        alt="${choice}"
+                    >
+                `;
+            }
+            else {
+
+                resultDiv.innerHTML =
+                    "<p>Please pick an option first!</p>";
+            }
+        });
+	</script>
+</body>
+</html>
